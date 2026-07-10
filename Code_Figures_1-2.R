@@ -307,22 +307,7 @@ all((colnames(x) == rownames(metadata_TARGET)) == TRUE)
 coxdata <- data.frame(metadata_TARGET, t(x))
 # tidy column names
 colnames(coxdata)[1:4] <- c('EFS_Status', 'EFS_months','OS_Status','OS_months')
-##Univariate Cox regression
-fit_model<- RegParallel(
-  data = coxdata,
-  formula = 'Surv(OS_months, OS_Status) ~ [*]',
-  FUN = function(formula, data)
-    coxph(formula = formula,
-          data = data,
-          ties = 'breslow',
-          singular.ok = TRUE,x = T, y = T),
-  FUNtype = 'coxph',
-  variables = colnames(coxdata)[5:ncol(coxdata)], 
-  blocksize = 20,
-  cores = 2,
-  nestedParallel = FALSE,
-  conflevel = 95)
-res <- fit_model[!is.na(fit_model$P),]
+
 ##### Compute PROGNOSTIC RISK-SCORE 
 gene<- c('CD36','CCR3','ICAM2','IRF5','CD97','CCR6','TNFRSF18','ADA','MCAM','ETS1',
          'SPA17','ABCB1','CHUK','IL19','IL11RA','CD99','FAS','FLT3','C1QBP','ITGA1','FOXP3')
@@ -452,23 +437,6 @@ all((colnames(x) == rownames(GSE33382_metadata)) == TRUE)
 coxdata <- data.frame(GSE33382_metadata, t(x))
 # tidy column names
 colnames(coxdata)[1:4] <- c('EFS_Status', 'EFS_months','OS_Status','OS_months')
-##Univariate Cox regression
-fit_model<- RegParallel(
-  data = coxdata,
-  formula = 'Surv(OS_months, OS_Status) ~ [*]',
-  FUN = function(formula, data)
-    coxph(formula = formula,
-          data = data,
-          ties = 'breslow',
-          singular.ok = TRUE,x = T, y = T),
-  FUNtype = 'coxph',
-  variables = colnames(coxdata)[5:ncol(coxdata)], 
-  blocksize = 20,
-  cores = 2,
-  nestedParallel = FALSE,
-  conflevel = 95)
-res <- fit_model[!is.na(fit_model$P),]
-res
 ##### Compute PROGNOSTIC RISK-SCORE 
 gene<- c('CD36','CCR3','ICAM2','IRF5','CD97','CCR6','TNFRSF18','ADA','MCAM','ETS1',
          'SPA17','ABCB1','CHUK','IL19','IL11RA','CD99','FAS','FLT3','C1QBP','ITGA1','FOXP3')
